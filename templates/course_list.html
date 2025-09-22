@@ -1,0 +1,32 @@
+<!-- course_list.html -->
+<!DOCTYPE html>
+<html>
+<head>
+    <title>All Courses</title>
+</head>
+<body>
+    <h1>All Courses</h1>
+
+    {% for course in courses %}
+        <div style="border: 1px solid #ccc; padding: 10px; margin-bottom: 10px;">
+            <h2><a href="{% url 'course_detail' course.pk %}">{{ course.title }}</a></h2>
+            <p>{{ course.description }}</p>
+
+            {% if course.user == user %}
+                <a href="{% url 'edit_course' course.pk %}">Edit</a>
+
+                <form action="{% url 'delete_course' course.pk %}" method="post" style="display:inline;">
+                    {% csrf_token %}
+                    <button type="submit">Delete</button>
+                </form>
+            {% else %}
+                <p style="color: gray;">You cannot edit or delete this course.</p>
+            {% endif %}
+        </div>
+    {% empty %}
+        <p>No courses available.</p>
+    {% endfor %}
+
+    <a href="{% url 'create_course' %}">Create New Course</a>
+</body>
+</html>

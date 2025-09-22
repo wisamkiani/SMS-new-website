@@ -1,0 +1,362 @@
+
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <title>Course Dashboard</title>
+<style>
+/* Reset and base */
+body, h1, h2, p, ul, li, a {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+    background: linear-gradient(135deg, #667eea, #764ba2);
+    color: #f0f0f5;
+    padding: 30px 50px;
+    min-height: 100vh;
+}
+
+/* Center headings */
+h1, h2 {
+    text-align: center;
+    font-weight: 700;
+    margin-bottom: 25px;
+    text-shadow: 0 2px 6px rgba(0,0,0,0.3);
+}
+
+/* Main heading with gradient text */
+h1 {
+    font-size: 3rem;
+    background: linear-gradient(90deg, #f6d365 0%, #fda085 100%);
+    
+    -webkit-text-fill-color: transparent;
+}
+
+/* Profile box */
+.profile {
+    background: #ffffff22;
+    border-radius: 20px;
+    padding: 20px 35px;
+    max-width: 320px;
+    margin: 0 auto 40px auto;
+    box-shadow: 0 8px 30px rgba(0,0,0,0.3);
+    display: flex;
+    align-items: center;
+    cursor: pointer;
+    transition: box-shadow 0.4s ease, background-color 0.3s ease;
+    user-select: none;
+}
+
+.profile:hover {
+    background: #ffffff44;
+    box-shadow: 0 12px 40px rgba(0,0,0,0.5);
+}
+
+.profile h2 {
+    margin-left: 15px;
+    font-weight: 700;
+    font-size: 1.5rem;
+    color: #fff;
+}
+
+/* Profile info panel */
+.profile-info {
+    background: #3a0ca3;
+    border-radius: 20px;
+    padding: 25px 30px;
+    position: absolute;
+    top: 150px;
+    left: 20px;
+    width: 320px;
+    box-shadow: 0 10px 40px rgba(58,12,163,0.7);
+    z-index: 100;
+    color: #e0e0ff;
+    font-weight: 600;
+    display: none;
+    user-select: text;
+}
+
+.profile-info h3 {
+    margin-bottom: 20px;
+    color: #bb86fc;
+}
+
+/* Links in profile info */
+.profile-info a {
+    display: block;
+    margin-top: 18px;
+    padding: 12px 22px;
+    border-radius: 15px;
+    font-weight: 700;
+    text-align: center;
+    text-decoration: none;
+    color: #fff;
+    transition: background-color 0.3s ease;
+    box-shadow: 0 3px 8px rgba(0,0,0,0.25);
+}
+
+.profile-info a:first-of-type {
+    background: #6a0dad;
+}
+
+.profile-info a:first-of-type:hover {
+    background: #540a84;
+}
+
+.profile-info a:last-of-type {
+    background: #d7263d;
+    margin-top: 12px;
+}
+
+.profile-info a:last-of-type:hover {
+    background: #a51d2d;
+}
+
+/* Courses container */
+ul {
+    list-style: none;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: 30px;
+    margin-top: 40px;
+}
+
+/* Each course card */
+li {
+    background: #1e1f29dd;
+    border-radius: 20px;
+    padding: 25px;
+    box-shadow: 0 12px 30px rgba(0,0,0,0.7);
+    display: flex;
+    flex-direction: column;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    cursor: default;
+}
+
+li:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 20px 50px rgba(0,0,0,0.85);
+}
+
+/* Course title */
+li strong {
+    font-size: 1.6rem;
+    color: #fdd835;
+    margin-bottom: 15px;
+    text-align: center;
+    letter-spacing: 1.1px;
+    text-shadow: 0 0 8px #fdd835aa;
+}
+
+/* Course description and subtopics left aligned */
+li > p,
+li .form-group p {
+    color: #ddd;
+    margin: 7px 0;
+    font-size: 1rem;
+    text-align: left;
+    white-space: nowrap;
+    overflow-x: auto;
+    padding-bottom: 6px;
+}
+
+/* Scrollbar for subtopics */
+li .form-group p::-webkit-scrollbar {
+    height: 7px;
+}
+
+li .form-group p::-webkit-scrollbar-thumb {
+    background: #fdd835cc;
+    border-radius: 5px;
+}
+
+li .form-group p::-webkit-scrollbar-track {
+    background: #333;
+}
+
+/* Course images */
+li img {
+    max-width: 100%;
+    border-radius: 18px;
+    margin: 20px auto;
+    box-shadow: 0 4px 20px rgba(253, 216, 53, 0.5);
+    transition: transform 0.4s ease, box-shadow 0.4s ease;
+}
+
+li img:hover {
+    transform: scale(1.1);
+    box-shadow: 0 8px 30px rgba(253, 216, 53, 0.9);
+}
+
+/* Action links (Edit, Delete) */
+li a {
+    margin-top: 15px;
+    padding: 12px 22px;
+    border-radius: 14px;
+    font-weight: 700;
+    text-align: center;
+    color: #1a1a1a;
+    text-decoration: none;
+    background: #fdd835;
+    box-shadow: 0 6px 15px #fdd835cc;
+    transition: background-color 0.3s ease, color 0.3s ease;
+    user-select: none;
+}
+
+li a:hover {
+    background: #fbc02d;
+    color: #111;
+}
+
+/* If multiple action buttons next to each other */
+li > a + a {
+    margin-left: 12px;
+}
+
+/* Titles below main headings */
+h2 + a {
+    display: block;
+    width: max-content;
+    margin: 15px auto 50px auto;
+    background: #fdd835;
+    color: #1a1a1a;
+    padding: 12px 28px;
+    border-radius: 25px;
+    font-weight: 700;
+    text-decoration: none;
+    box-shadow: 0 6px 20px #fdd835bb;
+    transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+h2 + a:hover,
+h2 + a:focus {
+    background: #fbc02d;
+    color: #111;
+}
+
+/* Horizontal rules */
+hr {
+    border: none;
+    height: 1.5px;
+    background: #444;
+    margin: 50px 0;
+}
+
+/* Responsive tweaks */
+@media (max-width: 480px) {
+    body {
+        padding: 15px 20px;
+    }
+
+    ul {
+        grid-template-columns: 1fr;
+    }
+
+    .profile-info {
+        position: static;
+        width: 100%;
+        margin-top: 20px;
+    }
+}
+
+    </style>
+
+
+    <h1>Welcome to Student Management System</h1>
+
+    
+<div class="profile" id="profileToggle" style="display:flex; align-items:center; background:#fff; border-radius:15px; padding:15px 25px; box-shadow:0 8px 20px rgba(0,0,0,0.15); width:fit-content; cursor:pointer; transition: box-shadow 0.3s ease; margin-bottom:30px;">
+    
+         
+    <h2 style="margin:0;">{{ request.user}}</h2>
+</div>
+
+<!-- Hidden Profile Info -->
+<div class="profile-info" id="profileInfo" style="display:none; background:green; border-radius:15px; padding:20px; box-shadow:0 8px 20px rgba(0,0,0,0.15); position:absolute; top:130px; left:20px; width:300px; z-index:100;">
+    <h3 style="margin-top:0; color:#444;">User Profile</h3>
+     <p><strong>Username:</strong> {{ request.user }}</p>
+    <p><strong>Email:</strong> {{ user.email }}</p> 
+    
+   
+    
+
+    <a href="{% url 'dashboard' %}" style="margin-top:15px; display:inline-block; background:#74ebd5; color:#fff; padding:8px 16px; border-radius:10px; text-decoration:none; font-weight:600; transition:background 0.3s ease;">Back to Dashboard</a>
+     <a href="{% url 'logout' %}" style="margin-top:10px; display:inline-block; background:#ff4d4d; color:#fff; padding:8px 16px; border-radius:10px; text-decoration:none; font-weight:600; transition:background 0.3s ease;">Logout</a>
+</div>
+
+
+<script>
+    const profileToggle = document.getElementById('profileToggle');
+    const profileInfo = document.getElementById('profileInfo');
+
+    profileToggle.addEventListener('click', () => {
+        if (profileInfo.style.display === "block") {
+            profileInfo.style.display = "none";
+        } else {
+            profileInfo.style.display = "block";
+        }
+    });
+
+    // Close profile info if clicked outside
+    document.addEventListener('click', (e) => {
+        if (!profileToggle.contains(e.target) && !profileInfo.contains(e.target)) {
+            profileInfo.style.display = "none";
+        }
+    });
+</script>
+    
+    <h2>Course Dashboard</h2>
+
+   <a href="{% url 'create_course' %}">Create New Course</a>
+
+    <hr>
+
+    {% if courses %}
+        <ul>
+        {% for course in courses %}
+            <li>
+                <strong>{{ course.title }}</strong><br>
+                {{ course.description }}<br>
+                {% if course.image %}
+                    <img src="{{ course.image.url }}" alt="{{ course.title }}" width="800" />
+                    <br>
+                {% endif %}
+                
+    <div class="form-group">
+        <p><strong>Duration:</strong> {{ course.duration }}</p>
+            <p><strong>Teacher Name:</strong> {{ course.teacher_name }}</p>
+            <p><strong>Academy:</strong> {{ course.academy }}</p>
+            <p><strong>Category</strong> {{ course.category }}</p>
+<p><strong>Price:</strong> {{ course.price }}</p>
+<p><strong>Published Date:</strong> {{ course.published_date }}</p>
+<div class="form-group">
+ 
+  
+</div>
+               
+                <a href="{% url 'edit_course' course.id %}">Edit</a>
+                <a href="{% url 'delete_course' course.id %}">Delete</a>
+            </li>
+            <hr>
+        {% endfor %}
+        </ul>
+    {% else %}
+        <p>You cannot add and delete this course</p>
+    {% endif %}
+<h2>Add New Student</h2>
+<a href="{% url 'add_student' %}">Add New Student</a>
+
+
+<h2>Student List</h2>
+<a href="{% url 'student_list' %}">View Student List</a>
+</body>
+</html>
+
+
+
